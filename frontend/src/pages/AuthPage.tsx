@@ -25,6 +25,43 @@ interface AuthPageProps {
   googleLoginEnabled: boolean;
 }
 
+const googleBrowserHelp =
+  "กรุณาเปิดลิงก์ในเบราว์เซอร์ Chrome หรือ Safari เพื่อเข้าสู่ระบบด้วย Google";
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function parseGoogleAuthResponse(value: unknown): {
+  token: string;
+  user: AuthenticatedUser;
+} {
+  if (!isRecord(value) || typeof value.token !== "string" || !value.token.trim()) {
+    throw new Error("เซิร์ฟเวอร์ส่งข้อมูลยืนยันตัวตนไม่ครบถ้วน");
+  }
+  const user = value.user;
+  if (
+    !isRecord(user) ||
+    typeof user.user_id !== "number" ||
+    !Number.isSafeInteger(user.user_id) ||
+    typeof user.full_name !== "string" ||
+    typeof user.email !== "string" ||
+    typeof user.role !== "string" ||
+    !user.role.trim()
+  ) {
+    throw new Error("เซิร์ฟเวอร์ส่งข้อมูลบัญชีไม่ครบถ้วน");
+  }
+  return {
+    token: value.token,
+    user: {
+      user_id: user.user_id,
+      full_name: user.full_name,
+      email: user.email,
+      role: user.role,
+    },
+  };
+}
+
 function AuthPage({ onLogin, onBackToDashboard, googleLoginEnabled }: AuthPageProps) {
   const { notify } = useNotification();
   const [view, setView] = useState<AuthView>("login");
@@ -64,26 +101,24 @@ function AuthPage({ onLogin, onBackToDashboard, googleLoginEnabled }: AuthPagePr
   }
 
   async function submitGoogleLogin(result: CredentialResponse) {
-    if (!result.credential) {
-      const message = "ไม่สามารถยืนยันบัญชี Google ได้ กรุณาลองอีกครั้ง";
-      setRequestError(message);
-      notify(message, "error");
-      return;
-    }
-
     setLoading(true);
     setRequestError("");
     try {
-      const authenticated = await apiRequest<{
-        token: string;
-        user: AuthenticatedUser;
-      }>("/auth/google", {
+      if (typeof result?.credential !== "string" || !result.credential.trim()) {
+        throw new Error(googleBrowserHelp);
+      }
+
+      const response: unknown = await apiRequest<unknown>("/auth/google", {
         method: "POST",
         body: JSON.stringify({ id_token: result.credential }),
       });
+      const authenticated = parseGoogleAuthResponse(response);
       onLogin(authenticated.user, authenticated.token);
     } catch (error) {
-      const message = error instanceof Error ? error.message : "เข้าสู่ระบบด้วย Google ไม่สำเร็จ";
+      const detail = error instanceof Error ? error.message : "กรุณาลองอีกครั้ง";
+      const message = detail.includes(googleBrowserHelp)
+        ? detail
+        : `เข้าสู่ระบบด้วย Google ไม่สำเร็จ: ${detail} ${googleBrowserHelp}`;
       setRequestError(message);
       notify(message, "error");
     } finally {
@@ -218,9 +253,18 @@ function AuthPage({ onLogin, onBackToDashboard, googleLoginEnabled }: AuthPagePr
             {googleLoginEnabled ? (
               <div className="google-login-wrap">
                 <GoogleLogin
-                  onSuccess={(result) => void submitGoogleLogin(result)}
+                  onSuccess={(result) => {
+                    void submitGoogleLogin(result).catch((error: unknown) => {
+                      const detail = error instanceof Error ? error.message : "กรุณาลองอีกครั้ง";
+                      const message = `เข้าสู่ระบบด้วย Google ไม่สำเร็จ: ${detail} ${googleBrowserHelp}`;
+                      setRequestError(message);
+                      notify(message, "error");
+                      setLoading(false);
+                    });
+                  }}
                   onError={() => {
-                    const message = "ไม่สามารถเข้าสู่ระบบด้วย Google ได้ กรุณาลองอีกครั้ง";
+                    const message = googleBrowserHelp;
+                    setLoading(false);
                     setRequestError(message);
                     notify(message, "error");
                   }}
@@ -230,13 +274,23 @@ function AuthPage({ onLogin, onBackToDashboard, googleLoginEnabled }: AuthPagePr
                   width="100%"
                   logo_alignment="left"
                 />
+                {loading && (
+                  <p className="google-login-loading" role="status" aria-live="polite">
+                    <LoaderCircle className="auth-spinner" size={16} />
+                    กำลังเชื่อมต่อเซิร์ฟเวอร์...
+                  </p>
+                )}
               </div>
             ) : (
               <p className="auth-inline-error" role="alert">
                 ยังไม่ได้ตั้งค่า Google OAuth Client ID
               </p>
             )}
-            {requestError && <p className="auth-inline-error" role="alert">{requestError}</p>}
+            {requestError && (
+              <p className="auth-inline-error auth-google-error" role="alert">
+                {requestError}
+              </p>
+            )}
             <div className="auth-divider"><span>หรือเข้าสู่ระบบด้วยอีเมล</span></div>
             <form className="auth-form" onSubmit={(event) => void submitLogin(event)}>
               <label className="auth-field">

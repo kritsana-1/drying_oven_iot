@@ -79,12 +79,27 @@ export async function initializeDatabase(): Promise<void> {
     throw new Error("DB_NAME must contain only letters, numbers, and underscores");
   }
 
+  const dbHost = process.env.DB_HOST ?? "localhost";
+  const dbPort = Number(process.env.DB_PORT ?? 3306);
+  const useSsl =
+    process.env.DB_SSL === "true" ||
+    dbPort === 4000 ||
+    dbHost.includes("tidbcloud.com");
+
   const server = await mysql.createConnection({
-    host: process.env.DB_HOST ?? "localhost",
+    host: dbHost,
     user: process.env.DB_USER ?? "root",
     password: process.env.DB_PASSWORD ?? "",
-    port: Number(process.env.DB_PORT ?? 3306),
+    port: dbPort,
     dateStrings: true,
+    ...(useSsl
+      ? {
+          ssl: {
+            minVersion: "TLSv1.2",
+            rejectUnauthorized: true,
+          },
+        }
+      : {}),
   });
   try {
     await server.query(

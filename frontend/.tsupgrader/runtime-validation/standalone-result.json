@@ -1,0 +1,177 @@
+{
+  "planHash": "35fad4ea4882fc840e6c15874fcd0310f83a95e8ae72feb4ee56861383207e7a",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-11T08:56:32.8378575Z",
+  "retryCount": 1,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "frontend-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E frontend@0.0.0 build\r\n\u003E tsc -b \u0026\u0026 vite build\r\n\r\n\u001B[36mvite v8.4.2 \u001B[32mbuilding client environment for production...\u001B[36m\u001B[39m\r\ntransforming...\r\n\u2713 2829 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\ndist/index.html                   0.81 kB \u2502 gzip:   0.48 kB\r\ndist/assets/index-CNJkbRzB.css   58.47 kB \u2502 gzip:  11.44 kB\r\ndist/assets/xlsx-DFCGu4-A.js    420.32 kB \u2502 gzip: 140.73 kB\r\ndist/assets/index-BZDeohI0.js   725.30 kB \u2502 gzip: 206.93 kB\r\n\r\n\u001B[33m[plugin builtin:vite-reporter] \r\n(!) Some chunks are larger than 500 kB after minification. Consider:\r\n- Using dynamic import() to code-split the application\r\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\r\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001B[39m\r\n\u001B[32m\u2713 built in 4.86s\u001B[39m\r\n",
+        "durationMs": 12252
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": false,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 1,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E frontend@0.0.0 test\r\n\u003E vitest run --pool=forks\r\n\r\n\r\n RUN  v5.1.2 D:/xampp/htdocs/drying_oven_iot/frontend\r\n\r\n \u276F src/lib/api.test.ts (0 test)\r\n \u276F src/lib/dashboard.test.ts (0 test)\r\n \u276F src/lib/historyExport.test.ts (0 test)\r\n \u276F src/lib/dashboardMock.test.ts (0 test)\r\n \u276F src/lib/auth.test.ts (0 test)\r\n \u276F src/lib/historyMock.test.ts (0 test)\r\n\r\n\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF Failed Suites 6 \u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\r\n\r\n FAIL  src/lib/api.test.ts [ src/lib/api.test.ts ]\r\nTypeError: Cannot read properties of undefined (reading \u0027config\u0027)\r\n \u276F src/lib/api.test.ts:7:1\r\n      5| const getItemMock = vi.fn\u003C(key: string) =\u003E string | null\u003E();\r\n      6|\r\n      7| describe(\u0022apiRequest\u0022, () =\u003E {\r\n       | ^\r\n      8|   beforeEach(() =\u003E {\r\n      9|     fetchMock.mockReset();\r\n\r\n\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF[1/6]\u23AF\r\n\r\n FAIL  src/lib/auth.test.ts [ src/lib/auth.test.ts ]\r\nTypeError: Cannot read properties of undefined (reading \u0027config\u0027)\r\n \u276F src/lib/auth.test.ts:4:1\r\n      2| import { isAdministrator } from \u0022./auth\u0022;\r\n      3|\r\n      4| describe(\u0022role-based navigation access\u0022, () =\u003E {\r\n       | ^\r\n      5|   it(\u0022grants administrator navigation only to accounts with the admin \u2026\r\n      6|     expect(isAdministrator({\r\n\r\n\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF[2/6]\u23AF\r\n\r\n FAIL  src/lib/dashboard.test.ts [ src/lib/dashboard.test.ts ]\r\nTypeError: Cannot read properties of undefined (reading \u0027config\u0027)\r\n \u276F src/lib/dashboard.test.ts:22:1\r\n     20| });\r\n     21|\r\n     22| describe(\u0022toChartData\u0022, () =\u003E {\r\n       | ^\r\n     23|   it(\u0022pairs both nodes by timestamp while retaining timestamps with on\u2026\r\n     24|     const data = toChartData([\r\n\r\n\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF[3/6]\u23AF\r\n\r\n FAIL  src/lib/dashboardMock.test.ts [ src/lib/dashboardMock.test.ts ]\r\nTypeError: Cannot read properties of undefined (reading \u0027config\u0027)\r\n \u276F src/lib/dashboardMock.test.ts:4:1\r\n      2| import { mockChartData, mockNodes } from \u0022./dashboardMock\u0022;\r\n      3|\r\n      4| describe(\u0022dashboard mock data\u0022, () =\u003E {\r\n       | ^\r\n      5|   it(\u0022contains twelve points spaced five minutes apart\u0022, () =\u003E {\r\n      6|     expect(mockChartData).toHaveLength(12);\r\n\r\n\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF[4/6]\u23AF\r\n\r\n FAIL  src/lib/historyExport.test.ts [ src/lib/historyExport.test.ts ]\r\nError: Vitest failed to find the current suite. One of the following is possible:\r\n- \u0022vitest\u0022 is imported directly without running \u0022vitest\u0022 command\r\n- \u0022vitest\u0022 is imported inside \u0022globalSetup\u0022 (to fix this, use \u0022setupFiles\u0022 instead, because \u0022globalSetup\u0022 runs in a different context)\r\n- \u0022vitest\u0022 is imported inside Vite / Vitest config file\r\n- Otherwise, it might be a Vitest bug. Please report it to https://github.com/vitest-dev/vitest/issues\r\n\r\n \u276F src/lib/historyExport.test.ts:32:1\r\n     30| };\r\n     31|\r\n     32| afterEach(() =\u003E {\r\n       | ^\r\n     33|   vi.unstubAllGlobals();\r\n     34| });\r\n\r\n\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF[5/6]\u23AF\r\n\r\n FAIL  src/lib/historyMock.test.ts [ src/lib/historyMock.test.ts ]\r\nTypeError: Cannot read properties of undefined (reading \u0027config\u0027)\r\n \u276F src/lib/historyMock.test.ts:9:1\r\n      7| } from \u0022./historyMock\u0022;\r\n      8|\r\n      9| describe(\u0022drying history data\u0022, () =\u003E {\r\n       | ^\r\n     10|   it(\u0022filters materials case-insensitively and ignores surrounding whi\u2026\r\n     11|     expect(filterHistoryBatches(initialCompletedBatches, \u0022 \u0E01\u0E25\u0E49\u0E27\u0E22 \u0022)).t\u2026\r\n\r\n\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF\u23AF[6/6]\u23AF\r\n\r\n\r\n Test Files  6 failed (6)\r\n      Tests  no tests\r\n   Start at  15:56:25\r\n   Duration  3.34s (worker 97%, environment 3%)\r\n\r\n    Isolate  6 workers spawned \u00B7 ~1.16s startup each (spawn \u002B environment, per file)\r\n             at least ~1.16s faster with isolate: false \u2014 reuses workers across files instead of one per file\r\n\r\n",
+        "durationMs": 5783,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 0,
+          "testsPassed": 0,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": true
+        }
+      },
+      {
+        "name": "frontend-lint",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E frontend@0.0.0 lint\r\n\u003E oxlint\r\n\r\nsrc/lib/NotificationContext.tsx:93:17: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.\r\n",
+        "durationMs": 1188
+      },
+      {
+        "name": "home-page-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\n\u003Chtml lang=\u0022th\u0022\u003E\n  \u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n    \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\n    \u003Cmeta charset=\u0022UTF-8\u0022 /\u003E\n    \u003Clink rel=\u0022icon\u0022 type=\u0022image/svg\u002Bxml\u0022 href=\u0022/favicon.svg\u0022 /\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022 /\u003E\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.googleapis.com\u0022 /\u003E\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.gstatic.com\u0022 crossorigin /\u003E\n    \u003Clink\n      href=\u0022https://fonts.googleapis.com/css2?family=IBM\u002BPlex\u002BSans\u002BThai:wght@400;500;600;700\u0026display=swap\u0022\n      rel=\u0022stylesheet\u0022\n    /\u003E\n    \u003Ctitle\u003E\u0E15\u0E39\u0E49\u0E2D\u0E1A\u0E41\u0E2B\u0E49\u0E07\u0E2D\u0E31\u0E08\u0E09\u0E23\u0E34\u0E22\u0E30 | Smart Drying Chamber\u003C/title\u003E\n  \u003C/head\u003E\n  \u003Cbody\u003E\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\n    \u003Cscript type=\u0022module\u0022 src=\u0022/src/main.tsx\u0022\u003E\u003C/script\u003E\n  \u003C/body\u003E\n\u003C/html\u003E\n\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E frontend@0.0.0 dev\r\n\u003E vite --host 127.0.0.1 --port 5174 --bypass-lock\r\n\r\n\r\n  \u001B[32m\u001B[1mVITE\u001B[22m v8.4.2\u001B[39m  \u001B[2mready in \u001B[0m\u001B[1m540\u001B[22m\u001B[2m\u001B[0m ms\u001B[22m\r\n\r\n  \u001B[32m\u279C\u001B[39m  \u001B[1mLocal\u001B[22m:   \u001B[36mhttp://127.0.0.1:\u001B[1m5174\u001B[22m/\u001B[39m\r\n\u001B[2m15:56:32\u001B[22m \u001B[36m\u001B[1m[vite]\u001B[22m\u001B[39m \u001B[90m\u001B[2m(client)\u001B[22m\u001B[39m [optimizer] scanning dependencies...\r\n",
+        "durationMs": 3051
+      }
+    ],
+    "executions": [
+      {
+        "source": "frontend-build",
+        "resolvedExecutable": "D:\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "d:\\xampp\\htdocs\\drying_oven_iot\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "D:\\nodejs\\node.EXE",
+        "nodeVersion": "v22.19.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "D:\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.12.0",
+        "cleanup": {
+          "RootProcessId": 3128,
+          "Completed": true,
+          "ProcessesObserved": 9,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "D:\\nodejs\\npm.cmd",
+        "args": [
+          "test",
+          "--",
+          "--pool=forks"
+        ],
+        "cwd": "d:\\xampp\\htdocs\\drying_oven_iot\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "D:\\nodejs\\node.EXE",
+        "nodeVersion": "v22.19.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "D:\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.12.0",
+        "cleanup": {
+          "RootProcessId": 18852,
+          "Completed": true,
+          "ProcessesObserved": 14,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "frontend-lint",
+        "resolvedExecutable": "D:\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "d:\\xampp\\htdocs\\drying_oven_iot\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "D:\\nodejs\\node.EXE",
+        "nodeVersion": "v22.19.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "D:\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.12.0",
+        "cleanup": {
+          "RootProcessId": 18992,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "home-page-200",
+        "resolvedExecutable": "D:\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "5174",
+          "--bypass-lock"
+        ],
+        "cwd": "d:\\xampp\\htdocs\\drying_oven_iot\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "D:\\nodejs\\node.EXE",
+        "nodeVersion": "v22.19.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "D:\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.12.0",
+        "cleanup": {
+          "RootProcessId": 4892,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 5,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "planHash": "87c470173cdd2dbb35472a73c5dc8d43eab9eed84cfd957b807e62c656346d8a",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-11T08:13:27.4583949Z",
+  "retryCount": 3,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "backend-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E drying-oven-iot-backend@1.0.0 build\r\n\u003E tsc\r\n\r\n",
+        "durationMs": 5378
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E drying-oven-iot-backend@1.0.0 test\r\n\u003E tsx --test tests/dashboardProgress.test.ts tests/managementValidation.test.ts\r\n\r\nTAP version 13\r\n# Subtest: calculates progress using the average current weight from both nodes\r\nok 1 - calculates progress using the average current weight from both nodes\r\n  ---\r\n  duration_ms: 3.9157\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: clamps progress to the range from zero to one hundred\r\nok 2 - clamps progress to the range from zero to one hundred\r\n  ---\r\n  duration_ms: 0.435\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: returns no progress when inputs cannot define a drying range\r\nok 3 - returns no progress when inputs cannot define a drying range\r\n  ---\r\n  duration_ms: 0.3607\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: validates and normalizes new batch fields\r\nok 4 - validates and normalizes new batch fields\r\n  ---\r\n  duration_ms: 3.9169\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: rejects invalid drying ranges and user IDs\r\nok 5 - rejects invalid drying ranges and user IDs\r\n  ---\r\n  duration_ms: 0.7262\r\n  type: \u0027test\u0027\r\n  ...\r\n# Subtest: validates node fields and leaves connection status to telemetry\r\nok 6 - validates node fields and leaves connection status to telemetry\r\n  ---\r\n  duration_ms: 0.7972\r\n  type: \u0027test\u0027\r\n  ...\r\n1..6\r\n# tests 6\r\n# suites 0\r\n# pass 6\r\n# fail 0\r\n# cancelled 0\r\n# skipped 0\r\n# todo 0\r\n# duration_ms 770.5187\r\n",
+        "durationMs": 1960,
+        "testResults": {
+          "testFramework": "unknown",
+          "runnerDetectedFrom": "none",
+          "testsTotal": 0,
+          "testsPassed": 0,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": true
+        }
+      },
+      {
+        "name": "health-endpoint-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n{\u0022status\u0022:\u0022ok\u0022,\u0022database\u0022:\u0022connected\u0022}\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E drying-oven-iot-backend@1.0.0 start\r\n\u003E node dist/index.js\r\n\r\nJWT_SECRET is unset; using an ephemeral development key\r\nDrying Oven IoT API listening on port 5057\r\n",
+        "durationMs": 2076
+      },
+      {
+        "name": "dashboard-realtime-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n{\u0022batch\u0022:{\u0022batch_id\u0022:6,\u0022user_id\u0022:11,\u0022material_name\u0022:\u0022as\u0022,\u0022initial_weight\u0022:\u0022150.00\u0022,\u0022target_humidity_min\u0022:\u002230.00\u0022,\u0022target_humidity_max\u0022:\u002245.00\u0022,\u0022target_weight\u0022:\u002260.00\u0022,\u0022start_time\u0022:\u00222026-12-11 14:42:54\u0022,\u0022end_time\u0022:\u00222026-12-11 14:42:56\u0022,\u0022batch_status\u0022:\u0022\u0E40\u0E2A\u0E23\u0E47\u0E08\u0E2A\u0E34\u0E49\u0E19\u0022},\u0022nodes\u0022:[{\u0022node_id\u0022:\u0022NODE-01\u0022,\u0022node_name\u0022:\u0022\u0E0A\u0E38\u0E14\u0E2D\u0E38\u0E1B\u0E01\u0E23\u0E13\u0E4C\u0E17\u0E35\u0E48 1 - \u0E0A\u0E31\u0E49\u0E19\u0E1A\u0E19\u0E14\u0E49\u0E32\u0E19\u0E0B\u0E49\u0E32\u0E22\u0022,\u0022position\u0022:\u0022\u0E0A\u0E38\u0E14\u0E2D\u0E38\u0E1B\u0E01\u0E23\u0E13\u0E4C\u0E17\u0E35\u0E48 1 - \u0E0A\u0E31\u0E49\u0E19\u0E1A\u0E19\u0E14\u0E49\u0E32\u0E19\u0E0B\u0E49\u0E32\u0E22\u0022,\u0022status\u0022:\u0022offline\u0022,\u0022last_seen\u0022:\u00222026-12-10 13:32:37\u0022,\u0022latest_log\u0022:null},{\u0022node_id\u0022:\u0022NODE-02\u0022,\u0022node_name\u0022:\u0022\u0E0A\u0E38\u0E14\u0E2D\u0E38\u0E1B\u0E01\u0E23\u0E13\u0E4C\u0E17\u0E35\u0E48 2 - \u0E0A\u0E31\u0E49\u0E19\u0E25\u0E48\u0E32\u0E07\u0E14\u0E49\u0E32\u0E19\u0E02\u0E27\u0E32\u0022,\u0022position\u0022:\u0022\u0E0A\u0E38\u0E14\u0E2D\u0E38\u0E1B\u0E01\u0E23\u0E13\u0E4C\u0E17\u0E35\u0E48 2 - \u0E0A\u0E31\u0E49\u0E19\u0E25\u0E48\u0E32\u0E07\u0E14\u0E49\u0E32\u0E19\u0E02\u0E27\u0E32\u0022,\u0022status\u0022:\u0022offline\u0022,\u0022last_seen\u0022:\u00222026-12-10 13:32:37\u0022,\u0022latest_log\u0022:null}],\u0022chartLogs\u0022:[],\u0022average_weight\u0022:null,\u0022progress_percent\u0022:null}\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E drying-oven-iot-backend@1.0.0 start\r\n\u003E node dist/index.js\r\n\r\nJWT_SECRET is unset; using an ephemeral development key\r\nDrying Oven IoT API listening on port 5058\r\n",
+        "durationMs": 2073
+      },
+      {
+        "name": "batches-requires-auth-401",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 401\n{\u0022error\u0022:\u0022Authentication required\u0022}\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E drying-oven-iot-backend@1.0.0 start\r\n\u003E node dist/index.js\r\n\r\nJWT_SECRET is unset; using an ephemeral development key\r\nDrying Oven IoT API listening on port 5059\r\n",
+        "durationMs": 2062
+      },
+      {
+        "name": "nodes-requires-auth-401",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 401\n{\u0022error\u0022:\u0022Authentication required\u0022}\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E drying-oven-iot-backend@1.0.0 start\r\n\u003E node dist/index.js\r\n\r\nJWT_SECRET is unset; using an ephemeral development key\r\nDrying Oven IoT API listening on port 5060\r\n",
+        "durationMs": 2581
+      }
+    ],
+    "executions": [
+      {
+        "source": "backend-build",
+        "resolvedExecutable": "D:\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "D:\\xampp\\htdocs\\drying_oven_iot\\backend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "D:\\nodejs\\node.EXE",
+        "nodeVersion": "v22.19.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "D:\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.12.0",
+        "cleanup": {
+          "RootProcessId": 17780,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "D:\\nodejs\\npm.cmd",
+        "args": [
+          "test"
+        ],
+        "cwd": "D:\\xampp\\htdocs\\drying_oven_iot\\backend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "D:\\nodejs\\node.EXE",
+        "nodeVersion": "v22.19.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "D:\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.12.0",
+        "cleanup": {
+          "RootProcessId": 12428,
+          "Completed": true,
+          "ProcessesObserved": 10,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "health-endpoint-200",
+        "resolvedExecutable": "D:\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "start"
+        ],
+        "cwd": "D:\\xampp\\htdocs\\drying_oven_iot\\backend",
+        "env": {
+          "PORT": "5057"
+        },
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "D:\\nodejs\\node.EXE",
+        "nodeVersion": "v22.19.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "D:\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.12.0",
+        "cleanup": {
+          "RootProcessId": 3760,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 5,
+          "Failure": null
+        }
+      },
+      {
+        "source": "dashboard-realtime-200",
+        "resolvedExecutable": "D:\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "start"
+        ],
+        "cwd": "D:\\xampp\\htdocs\\drying_oven_iot\\backend",
+        "env": {
+          "PORT": "5058"
+        },
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "D:\\nodejs\\node.EXE",
+        "nodeVersion": "v22.19.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "D:\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.12.0",
+        "cleanup": {
+          "RootProcessId": 11556,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 5,
+          "Failure": null
+        }
+      },
+      {
+        "source": "batches-requires-auth-401",
+        "resolvedExecutable": "D:\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "start"
+        ],
+        "cwd": "D:\\xampp\\htdocs\\drying_oven_iot\\backend",
+        "env": {
+          "PORT": "5059"
+        },
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "D:\\nodejs\\node.EXE",
+        "nodeVersion": "v22.19.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "D:\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.12.0",
+        "cleanup": {
+          "RootProcessId": 2232,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 5,
+          "Failure": null
+        }
+      },
+      {
+        "source": "nodes-requires-auth-401",
+        "resolvedExecutable": "D:\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "start"
+        ],
+        "cwd": "D:\\xampp\\htdocs\\drying_oven_iot\\backend",
+        "env": {
+          "PORT": "5060"
+        },
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "D:\\nodejs\\node.EXE",
+        "nodeVersion": "v22.19.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "D:\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.12.0",
+        "cleanup": {
+          "RootProcessId": 2512,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 5,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}
